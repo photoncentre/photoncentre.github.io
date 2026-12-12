@@ -63,3 +63,37 @@
 .gradient-bg-2 {
   background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
 }
+
+.contact-path {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: white;
+  border: 1px solid #f1f5f9;
+  border-radius: 0.75rem;
+  color: #334155;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.contact-path svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #0d9488;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

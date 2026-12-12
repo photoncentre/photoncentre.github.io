@@ -3,9 +3,10 @@ import react from '@vitejs/plugin-react';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: '/',
+  base: '/', // Set base for GitHub user site
   plugins: [react()],
   optimizeDeps: {
     exclude: ['lucide-react'],
   },
+  appType: 'spa', // Ensures SPA fallback for React Router
 });

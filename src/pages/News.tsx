@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { Calendar, User, Tag, ArrowRight, Search } from 'lucide-react';
+import { newsArticles as sharedNewsArticles } from '../data/news';
 
 const News: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
 
-  const newsArticles = [
+  const newsArticles = sharedNewsArticles;
+  /* Historical local data retained here temporarily for reference.
+  const legacyNewsArticles = [
     {
       id: 7,
       title: 'Physics Without Frontiers – Sudan: Expanding Physics Horizons in Sudan',
@@ -88,6 +91,7 @@ const News: React.FC = () => {
     //   featured: false
     // }
   ];
+  */
 
   const categories = ['all', 'Research', 'Education', 'Collaboration', 'Events'];
 
