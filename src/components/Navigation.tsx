@@ -9,7 +9,6 @@ const Navigation: React.FC = () => {
   const navItems = [
     { path: '/', label: 'Home' },
     { path: '/vision', label: 'Vision & Mission' },
-    { path: '/research', label: 'Research Areas' },
     // { path: '/programs', label: 'Programs' },
     { path: '/services', label: 'Services' },
     { path: '/team', label: 'Our Team' },

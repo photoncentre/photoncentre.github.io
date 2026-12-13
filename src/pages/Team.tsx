@@ -8,7 +8,7 @@ const Team: React.FC = () => {
       role: 'Founder and Director',
       affiliation: 'African Institute for Mathematical Sciences (AIMS)',
       email: 'elbasher@aims.ac.za',
-      image: '/Photo_BAsher.png',
+      image: '/media/images/team/Basher_Mohammed.png',
       linkedin: 'https://www.linkedin.com/in/elbasher-mohammed-40b056162',
       researchgate: 'https://www.researchgate.net/profile/Elbasher-Ahmed',
       website: 'Dr Basher.html'
@@ -19,7 +19,7 @@ const Team: React.FC = () => {
       affiliation: 'PhD, Physics Department, Institute of Space Sciences (ICE-CSIC), Autonomous University of Barcelona (UAB), Spain',
       email: 'abubakryagob@gmail.com',
       website: 'https://www.abubakryagob.com/',
-      image: '/Photo_Abubakr.png',
+      image: '/media/images/team/Abubakr_Ibrahim.png',
       linkedin: 'https://www.linkedin.com/in/abubakr-ibrahim-05505280',
       researchgate: 'https://www.researchgate.net/profile/Abubakr-Ibrahim'
     },
@@ -29,7 +29,7 @@ const Team: React.FC = () => {
       affiliation: 'Molecular Foundry and Materials Sciences Division, Lawrence Berkeley National Laboratory',
       affiliation2: 'Department of Physics, Omdurman Islamic University',
       email: 'malnourh@gmail.com',
-      image: '/musa.jpg',
+      image: '/media/images/team/Musa_Alnour.jpg',
       linkedin: 'https://www.linkedin.com/in/musa-hussien-80b08b76',
       researchgate: 'https://www.researchgate.net/profile/Musa-Hussien'
     },
@@ -39,7 +39,7 @@ const Team: React.FC = () => {
       affiliation: 'Postdoctoral Researcher @ DESY | PETRA IV',
       affiliation2: 'University of Hamburg',
       email: 'physics2harmony@gmail.com',
-      image: '/elaf_musa.jpg',
+      image: '/media/images/team/X.png',
       linkedin: 'https://www.linkedin.com/in/elaf-musa',
       researchgate: 'https://www.researchgate.net/profile/Elaf_Musa2'
     }
@@ -47,47 +47,41 @@ const Team: React.FC = () => {
 
   const team = [
     {
-      name: 'Ebtihal M. Mohamed',
-      role: 'Head of Social Media',
-      affiliation: 'Faculty of Education, University of Khartoum',
-      image: 'https://images.pexels.com/photos/3763188/pexels-photo-3763188.jpeg'
+      name: 'Alaa Mohammed Idris Bakhit',
+      role: 'Academic Coordinator',
+      affiliation: 'Research Assistant, Materials Physics Center (MPC), San Sebastián, Basque Country, Spain',
+      image: '/media/images/team/Alaa.jpg'
     },
     {
-      name: 'Gotayba A. Mohamed',
-      role: 'Media and Design',
-      affiliation: 'Sudan University of Science and Technology',
-      image: 'https://images.pexels.com/photos/3763188/pexels-photo-3763188.jpeg'
+      name: 'Ebtihal Siraj M.O.',
+      role: 'Communication and Design',
+      affiliation: 'Wuhan University of Technology, School of Science and Physics, Wuhan, China',
+      image: '/media/images/team/Ebtihal.png',
+      linkedin: 'https://www.linkedin.com/in/ebtihal-s-a08633158/'
     },
     {
-      name: 'Alaa Hassan',
-      role: 'Content Creator',
-      affiliation: 'Faculty of Science, University of Khartoum',
-      image: 'https://images.pexels.com/photos/3763188/pexels-photo-3763188.jpeg'
-    },
-    {
-      name: 'Maha M. Mousa',
-      role: 'Content Creator',
-      affiliation: 'Faculty of Science, University of Khartoum',
-      image: 'https://images.pexels.com/photos/3763188/pexels-photo-3763188.jpeg'
+      name: 'Maha Osman Mohamed Ali',
+      role: 'Services Consultant',
+      affiliation: '',
+      image: '/media/images/team/Maha.png'
     },
     {
       name: 'Mohammed Yahya',
-      role: 'Website Developer',
-      affiliation: 'Computer Science',
-      image: 'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg'
+      role: 'Conferences & Workshops Coordinator',
+      affiliation: 'Institute of Space Research and Aerospace (ISRA), National Institute for Space Research (INPE)',
+      image: '/media/images/team/Mohammed_Yahya.jpg'
     },
     {
-      name: 'Miqdad M. A. Ibrahim',
-      role: 'Website Developer',
-      affiliation: 'Computer Science',
-      image: 'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg'
+      name: 'Hazim Elshiekh',
+      role: 'Scientific Projects Manager',
+      affiliation: 'Sudan International University and Sudanese National Energy Research Centre',
+      image: '/media/images/team/Hazim_Elshiekh.jpg'
     },
     {
-      name: 'Maysoon Alnoor',
-      role: 'Services Consultant',
-      affiliation: 'Teaching Assistant at Physics Department, University of Khartoum',
-      image: '/maysoon_alnoor.jpg',
-      linkedin: 'https://www.linkedin.com/in/maysoon-alnoor-139416145'
+      name: 'Gotiba Hamza',
+      role: 'Student Activities',
+      affiliation: 'Faculty of Science, University of Khartoum',
+      image: '/media/images/team/Gotyba.png'
     }
   ];
 
@@ -206,11 +200,17 @@ const Team: React.FC = () => {
                   <p className="text-green-600 font-semibold mb-2">{member.role}</p>
                   <p className="text-gray-600 text-sm leading-relaxed">{member.affiliation}</p>
                   
-                  <div className="flex justify-center mt-4">
-                    <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 hover:bg-blue-600 hover:text-white transition-all duration-300 transform hover:scale-110">
+                  {member.linkedin && (
+                    <a
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-8 h-8 mt-4 mx-auto bg-blue-100 rounded-full flex items-center justify-center text-blue-600 hover:bg-blue-600 hover:text-white transition-all duration-300 transform hover:scale-110"
+                      aria-label={`${member.name} on LinkedIn`}
+                    >
                       <Linkedin size={16} />
-                    </div>
-                  </div>
+                    </a>
+                  )}
                 </div>
               </div>
             ))}

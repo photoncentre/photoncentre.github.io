@@ -9,7 +9,6 @@ import Services from './pages/Services';
 import Team from './pages/Team';
 import Archive from './pages/Archive';
 import Contact from './pages/Contact';
-import Research from './pages/Research';
 import News from './pages/News';
 import Programs from './pages/Programs';
 import PWFSudanSeminars from './pages/PWFSudanSeminars';
@@ -24,7 +23,6 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/vision" element={<Vision />} />
-            <Route path="/research" element={<Research />} />
             <Route path="/programs" element={<Programs />} />
             <Route path="/services" element={<Services />} />
             <Route path="/team" element={<Team />} />
