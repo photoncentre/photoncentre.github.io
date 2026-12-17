@@ -5,6 +5,7 @@ import { newsArticles as sharedNewsArticles } from '../data/news';
 const News: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
+  const [expandedArticleId, setExpandedArticleId] = useState<number | null>(9);
 
   const newsArticles = sharedNewsArticles;
   /* Historical local data retained here temporarily for reference.
@@ -160,7 +161,7 @@ const News: React.FC = () => {
               <div className="flex items-center gap-2 mb-4">
                 <span className="text-2xl">📰</span>
                 <span className="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm font-semibold">
-                  Featured Collaboration
+                  Featured {featuredArticle.category}
                 </span>
                 <span className="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">
                   {featuredArticle.category}
@@ -213,8 +214,11 @@ const News: React.FC = () => {
                   </div>
                   
                   <div className="flex flex-col sm:flex-row gap-3">
-                    <button className="bg-white text-teal-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors inline-flex items-center gap-2">
-                      Read Full Article
+                    <button
+                      onClick={() => setExpandedArticleId(expandedArticleId === featuredArticle.id ? null : featuredArticle.id)}
+                      className="bg-white text-teal-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors inline-flex items-center gap-2"
+                    >
+                      {expandedArticleId === featuredArticle.id ? 'Show Summary' : 'Read Full Article'}
                       <ArrowRight className="w-4 h-4" />
                     </button>
                     {featuredArticle.link && (
@@ -255,6 +259,11 @@ const News: React.FC = () => {
                   )}
                 </div>
               </div>
+              {expandedArticleId === featuredArticle.id && (
+                <div className="mt-8 pt-8 border-t border-white border-opacity-30 whitespace-pre-line text-white leading-relaxed" dir="auto">
+                  {featuredArticle.content}
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -268,7 +277,7 @@ const News: React.FC = () => {
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-xl">📰</span>
                   <span className="bg-white bg-opacity-20 px-3 py-1 rounded-full text-xs font-semibold">
-                    Featured Collaboration
+                    Featured {featuredArticle.category}
                   </span>
                 </div>
                 <h3 className="text-xl font-bold mb-3">{featuredArticle.title}</h3>
@@ -328,11 +337,20 @@ const News: React.FC = () => {
                     <User className="w-4 h-4" />
                     {article.author}
                   </div>
-                  <button className="text-teal-500 hover:text-teal-600 font-semibold text-sm inline-flex items-center gap-1 transition-colors">
-                    Read More
+                  <button
+                    onClick={() => setExpandedArticleId(expandedArticleId === article.id ? null : article.id)}
+                    className="text-teal-500 hover:text-teal-600 font-semibold text-sm inline-flex items-center gap-1 transition-colors"
+                    aria-expanded={expandedArticleId === article.id}
+                  >
+                    {expandedArticleId === article.id ? 'Show Less' : 'Read More'}
                     <ArrowRight className="w-3 h-3" />
                   </button>
                 </div>
+                {expandedArticleId === article.id && (
+                  <div className="mt-5 pt-5 border-t border-slate-200 whitespace-pre-line text-sm text-slate-600 leading-relaxed" dir="auto">
+                    {article.content}
+                  </div>
+                )}
               </div>
             </div>
           ))}

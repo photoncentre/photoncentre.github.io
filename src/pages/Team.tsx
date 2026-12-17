@@ -8,7 +8,7 @@ const Team: React.FC = () => {
       role: 'Founder and Director',
       affiliation: 'African Institute for Mathematical Sciences (AIMS)',
       email: 'elbasher@aims.ac.za',
-      image: '/media/images/team/Basher_Mohammed.png',
+      image: '/media/images/team/Basher_Mohammed.jpeg',
       linkedin: 'https://www.linkedin.com/in/elbasher-mohammed-40b056162',
       researchgate: 'https://www.researchgate.net/profile/Elbasher-Ahmed',
       website: 'Dr Basher.html'

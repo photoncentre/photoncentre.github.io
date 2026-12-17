@@ -54,6 +54,20 @@ const Home: React.FC = () => {
         </div>
       </section>
 
+      <section className="py-16 md:py-20 bg-slate-50">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-[minmax(15rem,0.7fr)_minmax(0,1.3fr)] gap-8 items-center rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-lg">
+            <img src="/media/images/news/Photon_App_Announcement.png" alt="Photon Centre announcement for the upcoming Physics learning app for Sudanese Secondary Certificate students." className="w-full h-full max-h-[34rem] object-contain bg-slate-100 p-3" loading="lazy" />
+            <div className="p-8 md:p-10">
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-teal-700 mb-4">Upcoming educational initiative</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-[#023047] leading-tight mb-5">Photon Centre Announces the Upcoming Launch of a Physics Learning App for Sudanese Secondary Certificate Students</h2>
+              <p className="text-lg leading-relaxed text-slate-600 mb-6">A new mobile application will offer a comprehensive Grade 12 Physics question-and-answer bank to help students review the curriculum, strengthen key concepts and prepare for examinations.</p>
+              <a href="/news" className="inline-flex items-center text-teal-700 font-semibold hover:text-teal-900">Read the announcement <ArrowRight className="ml-1 w-4 h-4" /></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="iau-symposium-409" className="py-16 md:py-20 bg-white scroll-mt-24">
         <div className="max-w-6xl mx-auto px-6"><div className="rounded-3xl overflow-hidden border border-slate-200 shadow-xl bg-slate-50">
           <div className="grid grid-cols-1 lg:grid-cols-2">
